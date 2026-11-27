@@ -1,0 +1,19 @@
+[project]
+name = "cabinetmedical3a37-b"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "ameni rommene", email = "ameni.rommene@esprit.tn" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "django==5.2.*",
+]
+
+[project.scripts]
+cabinetmedical3a37-b = "cabinetmedical3a37_b:main"
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14.0"]
+build-backend = "uv_build"
