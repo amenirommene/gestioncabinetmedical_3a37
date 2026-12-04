@@ -19,20 +19,20 @@ class CustomUserAdmin(UserAdmin):
 @admin.register(Doctor)
 class DoctorAdmin(admin.ModelAdmin):
     fieldsets = (
-        ('Comptes', {'fields': ('licence_number', 'phone',)}),
+        ('Comptes', {'fields': ('username', 'licence_number', 'phone',)}),
         ('Médecin', {'fields': ('specialities',)}),
     )
-    list_display = ('last_name','first_name','licence_number', 'phone')
-    search_fields = ('license_number', 'last_name', 'first_name')
+    list_display = ('username','last_name','first_name','licence_number', 'phone')
+    search_fields = ('username','license_number', 'last_name', 'first_name')
     list_filter = ('specialities',) 
     ordering = ('last_name',)
 @admin.register(Patient)
 class PatientAdmin(admin.ModelAdmin):
     fieldsets = (
-            ('Comptes', {'fields': ('national_id', 'phone_number','birth_date',)}),
+            ('Comptes', {'fields': ('username', 'national_id', 'phone_number','birth_date',)}),
            
         )
-    list_display = ('last_name','first_name','national_id', 'phone_number')
-    search_fields = ('national_id', 'last_name', 'first_name')
+    list_display = ('username','last_name','first_name','national_id', 'phone_number')
+    search_fields = ('username','national_id', 'last_name', 'first_name')
     ordering = ('last_name',)
 
