@@ -1,0 +1,11 @@
+Hiiiii {{ var1 }} {{ var2 }} {{ var3 }}
+
+{% for doctor in doctorslist %}
+    <p>{{ doctor.username }} {{ doctor.last_name }} 
+        <ul>
+        {% for s in doctor.specialities.all %}
+            <li>{{ s.name }}</li>
+        {% endfor %}
+        </ul>
+    </p>
+{% endfor %}
