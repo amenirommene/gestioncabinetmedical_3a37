@@ -1,0 +1,9 @@
+{% for rdv in appointments %}
+
+    <p>{{ rdv.id }} - {{ rdv.patient.username }} - 
+        {{ rdv.doctor.username }} - 
+        {{ rdv.appointment_date }} - 
+        {{ rdv.status }}</p>
+{% empty %}
+    <p>Aucun rendez-vous disponible.</p>
+{% endfor %}

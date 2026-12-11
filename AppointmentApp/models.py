@@ -3,6 +3,9 @@ from django.core.exceptions import ValidationError
 from django.core.validators import FileExtensionValidator
 from django.db import models
 from django.utils import timezone
+def validate_future_date(value):
+    if value < timezone.now():
+        raise ValidationError("The date cannot be in the past.")
 
 class Appointment(models.Model):
     class Status(models.TextChoices):
@@ -14,7 +17,7 @@ class Appointment(models.Model):
                                related_name='appointments')
     patient = models.ForeignKey('AccountApp.Patient', on_delete=models.CASCADE,
                                 related_name='appointments')
-    appointment_date = models.DateTimeField()
+    appointment_date = models.DateTimeField(validators=[validate_future_date])
     duration_minutes = models.PositiveIntegerField(default=30)
     reason = models.TextField()
     prescription = models.FileField(
